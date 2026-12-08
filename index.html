@@ -87,11 +87,13 @@ h1{
 font:600 clamp(43px,8vw,82px)/1.08 'Playfair Display',serif;
 margin:22px 0;
 letter-spacing:-1.5px;
+animation:titleGlow 4s ease-in-out infinite;
 }
 h1 span{
 display:block;
 color:var(--pink);
 font-style:italic;
+text-shadow:0 0 8px #e9aabd88,0 0 18px #e9aabd66,0 0 35px #e9aabd33;
 }
 .subtitle{
 color:#dfc7d1;
@@ -108,7 +110,7 @@ position:relative;
 background:linear-gradient(145deg,#e9aabd,#bd718f);
 border-radius:7px;
 box-shadow:0 15px 50px #e9aabd35;
-animation:floatEnvelope 3s ease-in-out infinite;
+animation:floatEnvelope 4s ease-in-out infinite;
 }
 .envelope:before{
 content:"";
@@ -150,12 +152,12 @@ margin-top:28px;
 display:none;
 position:relative;
 z-index:2;
-max-width:850px;
+max-width:1000px;
 margin:auto;
 padding:75px 22px 30px;
 }
 #letter.show{display:block;animation:fadeIn .9s ease}
-.heading{text-align:center;margin:0 auto 35px}
+.heading{text-align:center;margin:0 auto 45px}
 .heading .eyebrow{margin-bottom:18px}
 .heading h2{
 font:600 clamp(34px,6vw,58px)/1.15 'Playfair Display',serif;
@@ -170,111 +172,148 @@ line-height:1.9;
 font-size:14px;
 }
 .progress-wrap{
-position:sticky;
-top:0;
+position:relative;
 z-index:10;
-padding:13px 0;
-margin:0 0 35px;
-background:linear-gradient(180deg,#170d18f5,#170d18d9);
-backdrop-filter:blur(12px);
+width:100%;
+max-width:100%;
+padding:19px 22px;
+margin:0 auto 35px;
+border:1px solid #e9aabd55;
+border-radius:22px;
+background:linear-gradient(145deg,#ffffff12,#ffffff05);
+box-shadow:0 10px 35px #00000025,0 0 20px #e9aabd0d;
 }
 .progress-info{
 display:flex;
+align-items:center;
 justify-content:space-between;
+flex-wrap:wrap;
 gap:12px;
-color:#d8b8c5;
+width:100%;
+color:#f3dce5;
 font-size:11px;
 letter-spacing:1px;
-margin-bottom:9px;
+margin-bottom:13px;
+}
+.progress-info span:first-child{
+color:var(--pink);
+font-weight:700;
+text-shadow:0 0 8px #e9aabd88,0 0 18px #e9aabd44;
+animation:labelGlow 3s ease-in-out infinite;
+}
+.progress-info span:last-child{
+color:#e8c995;
+text-align:right;
 }
 .progress-track{
-height:4px;
+width:100%;
+height:7px;
 background:#ffffff18;
-border-radius:20px;
+border-radius:50px;
 overflow:hidden;
 }
 .progress-bar{
 height:100%;
 width:0%;
-border-radius:20px;
+border-radius:50px;
 background:linear-gradient(90deg,#bd718f,var(--pink),var(--gold));
-transition:width .5s ease;
+box-shadow:0 0 12px #e9aabd88;
+transition:width .7s cubic-bezier(.22,1,.36,1);
 }
 .reader{
 width:100%;
-max-width:680px;
-margin:0 auto;
+max-width:760px;
+margin:0 auto 30px;
 text-align:center;
 }
 .reader-card{
+position:relative;
 min-height:300px;
-padding:45px 30px;
 display:flex;
 flex-direction:column;
-justify-content:center;
 align-items:center;
-position:relative;
+justify-content:center;
+padding:45px 35px;
 overflow:hidden;
-border:1px solid #e9aabd55;
-border-radius:25px;
+border:1px solid #e9aabd66;
+border-radius:26px;
 background:
-radial-gradient(ellipse at 50% 0%,#e9aabd1e,transparent 70%),
-linear-gradient(145deg,#ffffff10,#ffffff04);
-box-shadow:0 20px 70px #00000030;
+radial-gradient(ellipse at 50% 0%,#e9aabd20,transparent 70%),
+linear-gradient(145deg,#ffffff12,#ffffff04);
+box-shadow:0 15px 55px #00000030;
 }
-.reader-card:before,.reader-card:after{
-content:"✦";
+.reader-card:before{
+content:"";
 position:absolute;
-color:#e8c99566;
-font-size:25px;
+inset:9px;
+border:1px solid #e9aabd22;
+border-radius:19px;
+pointer-events:none;
 }
-.reader-card:before{top:20px;left:23px}
-.reader-card:after{bottom:20px;right:23px}
 .reader-card.animate{
-animation:reasonAppear .65s cubic-bezier(.2,.8,.2,1) both;
+animation:reasonAppear .9s cubic-bezier(.16,1,.3,1) both;
 }
 .reader-number{
+position:relative;
+z-index:1;
 color:var(--gold);
 font-size:11px;
 font-weight:700;
-letter-spacing:4px;
-margin-bottom:28px;
+letter-spacing:3px;
 }
 .reader-heart{
+position:relative;
+z-index:1;
 font-size:38px;
 color:var(--pink);
-text-shadow:0 0 30px #e9aabd88;
-margin-bottom:22px;
-animation:heartbeat 2s infinite;
+margin:25px 0;
+text-shadow:0 0 15px #e9aabd88,0 0 35px #e9aabd55;
 }
 .reader-text{
-font:500 clamp(17px,3vw,23px)/1.85 'Playfair Display',serif;
+position:relative;
+z-index:1;
+max-width:620px;
+margin:0;
 color:#fff0f5;
-max-width:570px;
+font:500 clamp(17px,3vw,24px)/1.8 'Playfair Display',serif;
+letter-spacing:.1px;
+}
+.reader-card.animate .reader-number{
+animation:textReveal .7s ease both;
+}
+.reader-card.animate .reader-heart{
+animation:heartReveal .8s .1s ease both;
+}
+.reader-card.animate .reader-text{
+animation:textReveal .8s .12s cubic-bezier(.16,1,.3,1) both;
 }
 .reader-controls{
 display:flex;
 justify-content:center;
 align-items:center;
-gap:12px;
-margin:28px auto 15px;
+gap:13px;
 flex-wrap:wrap;
+margin-top:25px;
 }
 .reader-btn{
 border:1px solid #f7d8e2;
 border-radius:50px;
-padding:14px 25px;
+padding:14px 24px;
 background:linear-gradient(135deg,#f5cbd7,#d987a4);
 color:#37182a;
 font-weight:700;
 font-size:13px;
 cursor:pointer;
-box-shadow:0 8px 30px #d987a422;
-transition:.25s;
+box-shadow:0 8px 30px #d987a433;
+transition:transform .25s,box-shadow .25s,opacity .25s;
 }
 .reader-btn:hover:not(:disabled){
 transform:translateY(-3px);
 box-shadow:0 12px 35px #d987a455;
+}
+.reader-btn:disabled{
+opacity:.3;
+cursor:not-allowed;
 }
 .reader-btn.secondary{
 background:transparent;
@@ -282,15 +321,11 @@ color:#f3dce5;
 border-color:#e9aabd66;
 box-shadow:none;
 }
-.reader-btn:disabled{
-opacity:.3;
-cursor:not-allowed;
-}
 .reader-note{
+margin-top:25px;
+color:#b995a5;
 font-size:10px;
 letter-spacing:3px;
-color:#b995a5;
-margin-top:23px;
 }
 .final{
 display:none;
@@ -308,7 +343,7 @@ box-shadow:0 20px 70px #00000025;
 }
 .final.show{
 display:block;
-animation:reasonAppear .9s ease both;
+animation:reasonAppear 1s cubic-bezier(.16,1,.3,1) both;
 }
 .final:before,.final:after{
 content:"✦";
@@ -363,7 +398,7 @@ letter-spacing:2px;
 }
 .heart{
 position:fixed;
-bottom:-40px;
+top:-40px;
 z-index:1;
 color:#e9aabd;
 pointer-events:none;
@@ -386,14 +421,14 @@ animation:twinkle 3s ease-in-out infinite;
 50%{transform:scale(1.13)}
 }
 @keyframes floatEnvelope{
-0%,100%{transform:translateY(0) rotate(-2deg)}
-50%{transform:translateY(-10px) rotate(2deg)}
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-7px)}
 }
 @keyframes floatHeart{
 0%{transform:translate3d(0,0,0);opacity:0}
-10%{opacity:.35}
-90%{opacity:.25}
-100%{transform:translate3d(0,-115vh,0);opacity:0}
+10%{opacity:.3}
+90%{opacity:.2}
+100%{transform:translate3d(0,115vh,0);opacity:0}
 }
 @keyframes twinkle{
 0%,100%{opacity:.15;transform:scale(.7)}
@@ -403,21 +438,55 @@ animation:twinkle 3s ease-in-out infinite;
 from{opacity:0;transform:translateY(15px)}
 to{opacity:1;transform:translateY(0)}
 }
+@keyframes titleGlow{
+0%,100%{filter:drop-shadow(0 0 5px #e9aabd22)}
+50%{filter:drop-shadow(0 0 17px #e9aabd66)}
+}
+@keyframes labelGlow{
+0%,100%{text-shadow:0 0 6px #e9aabd55}
+50%{text-shadow:0 0 13px #e9aabd,0 0 25px #e9aabd77}
+}
 @keyframes reasonAppear{
-0%{opacity:0;transform:translateY(25px) scale(.97);filter:blur(5px)}
-100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+0%{
+opacity:0;
+transform:translateY(35px) scale(.91);
+filter:blur(12px);
+box-shadow:0 0 0 #e9aabd00;
+}
+55%{opacity:1;filter:blur(1px)}
+100%{
+opacity:1;
+transform:translateY(0) scale(1);
+filter:blur(0);
+box-shadow:0 15px 65px #e9aabd22;
+}
+}
+@keyframes textReveal{
+0%{opacity:0;transform:translateY(15px)}
+100%{opacity:1;transform:translateY(0)}
+}
+@keyframes heartReveal{
+0%{opacity:0;transform:scale(.3)}
+60%{opacity:1;transform:scale(1.25)}
+100%{opacity:1;transform:scale(1)}
 }
 @media(max-width:680px){
 #letter{padding:55px 15px 20px}
-.reader-card{min-height:320px;padding:40px 22px}
-.reader-text{font-size:18px}
-.reader-controls{gap:9px}
-.reader-btn{padding:13px 19px;font-size:12px}
 .heading{margin-bottom:30px}
+.progress-wrap{padding:16px;border-radius:19px}
+.progress-info{font-size:10px;gap:8px}
+.reader-card{min-height:280px;padding:35px 22px;border-radius:22px}
+.reader-text{font-size:18px;line-height:1.7}
+.reader-controls{gap:9px}
+.reader-btn{padding:13px 18px;font-size:12px}
 .final{padding:43px 18px;margin-top:35px}
 }
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+*,*:before,*:after{
+scroll-behavior:auto!important;
+animation-duration:.01ms!important;
+transition-duration:.01ms!important;
+}
 }
 </style>
 </head>
@@ -455,7 +524,7 @@ Nie musisz się spieszyć. Chciałbym, żebyś przeczytała je wszystkie. ❤️
 <div class="progress-wrap">
 <div class="progress-info">
 <span>TWÓJ LIST ❤️</span>
-<span id="counter">Przeczytane: 0 / 100</span>
+<span id="counter">Przeczytane: 1 / 100</span>
 </div>
 <div class="progress-track"><div class="progress-bar" id="progress"></div></div>
 </div>
@@ -464,7 +533,7 @@ Nie musisz się spieszyć. Chciałbym, żebyś przeczytała je wszystkie. ❤️
 <div class="reader-card animate" id="readerCard">
 <div class="reader-number" id="readerNumber">POWÓD 01 / 100</div>
 <div class="reader-heart">♥</div>
-<div class="reader-text" id="readerText"></div>
+<p class="reader-text" id="readerText"></p>
 </div>
 <div class="reader-controls">
 <button class="reader-btn secondary" id="prevBtn" onclick="previousReason()">← Poprzedni</button>
@@ -609,7 +678,6 @@ const progress=document.getElementById('progress');
 const prevBtn=document.getElementById('prevBtn');
 const nextBtn=document.getElementById('nextBtn');
 const finalSection=document.getElementById('final');
-
 let currentReason=0;
 
 function showReason(index){
@@ -621,18 +689,14 @@ readerCard.classList.remove('animate');
 void readerCard.offsetWidth;
 readerCard.classList.add('animate');
 
-readerNumber.textContent=
-`POWÓD ${String(index+1).padStart(2,'0')} / ${reasons.length}`;
-
+readerNumber.textContent=`POWÓD ${String(index+1).padStart(2,'0')} / ${reasons.length}`;
 readerText.textContent=reasons[index];
 
 counter.textContent=`Przeczytane: ${index+1} / ${reasons.length}`;
 progress.style.width=((index+1)/reasons.length*100)+'%';
 
 prevBtn.disabled=index===0;
-nextBtn.textContent=index===reasons.length-1
-?'Zobacz zakończenie ❤️'
-:'Następny powód ❤️';
+nextBtn.textContent=index===reasons.length-1?'Zobacz zakończenie ❤️':'Następny powód ❤️';
 
 reader.style.display='block';
 finalSection.classList.remove('show');
@@ -641,28 +705,26 @@ finalSection.classList.remove('show');
 function nextReason(){
 if(currentReason<reasons.length-1){
 showReason(currentReason+1);
+window.scrollTo({top:document.getElementById('reader').offsetTop-30,behavior:'smooth'});
 }else{
 reader.style.display='none';
+finalSection.classList.remove('show');
+void finalSection.offsetWidth;
 finalSection.classList.add('show');
-counter.textContent=`Przeczytane: ${reasons.length} / ${reasons.length}`;
-progress.style.width='100%';
-finalSection.scrollIntoView({
-behavior:'smooth',
-block:'center'
-});
+finalSection.scrollIntoView({behavior:'smooth',block:'center'});
 }
 }
 
 function previousReason(){
 if(currentReason>0){
 showReason(currentReason-1);
+window.scrollTo({top:document.getElementById('reader').offsetTop-30,behavior:'smooth'});
 }
 }
 
 function openLetter(){
 document.getElementById('cover').style.display='none';
 document.getElementById('letter').classList.add('show');
-reader.style.display='block';
 finalSection.classList.remove('show');
 showReason(0);
 window.scrollTo({top:0,behavior:'smooth'});
@@ -671,6 +733,9 @@ window.scrollTo({top:0,behavior:'smooth'});
 function backToStart(){
 document.getElementById('letter').classList.remove('show');
 document.getElementById('cover').style.display='flex';
+reader.style.display='block';
+finalSection.classList.remove('show');
+showReason(0);
 window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -680,8 +745,8 @@ heart.className='heart';
 heart.textContent='♥';
 heart.style.left=Math.random()*100+'%';
 heart.style.fontSize=(10+Math.random()*17)+'px';
-heart.style.animationDuration=(13+Math.random()*15)+'s';
-heart.style.animationDelay=(-Math.random()*25)+'s';
+heart.style.animationDuration=(22+Math.random()*16)+'s';
+heart.style.animationDelay=(-Math.random()*35)+'s';
 document.getElementById('hearts').appendChild(heart);
 }
 
@@ -693,6 +758,8 @@ sparkle.style.top=Math.random()*100+'%';
 sparkle.style.animationDelay=(Math.random()*4)+'s';
 document.getElementById('sparkles').appendChild(sparkle);
 }
+
+showReason(0);
 </script>
 </body>
 </html>
