@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#170d18">
-<title>Dla Ciebie, O. ❤️</title>
+<title>Dla Ciebie, Moja "O". ❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -92,7 +92,15 @@ max-width:540px;
 margin:20px auto;
 }
 
-/* KOPERTA - CAŁKOWICIE STATYCZNA */
+/* KOPERTA - BLOKADA WSZYSTKIEGO RUCHU */
+.envelope,
+.envelope *,
+.envelope:before,
+.envelope:after{
+animation:none!important;
+transition:none!important;
+transform:none!important;
+}
 .envelope{
 width:94px;
 height:70px;
@@ -101,8 +109,6 @@ position:relative;
 background:linear-gradient(145deg,#e9aabd,#bd718f);
 border-radius:7px;
 box-shadow:0 15px 50px #e9aabd35;
-animation:none!important;
-transform:none!important;
 }
 .envelope:before{
 content:"";
@@ -130,9 +136,12 @@ font-size:15px;
 cursor:pointer;
 margin-top:16px;
 box-shadow:0 8px 35px #d987a444;
-transition:.25s;
+transition:box-shadow .25s,background .25s;
 }
-.open-btn:hover{transform:translateY(-3px);box-shadow:0 13px 40px #d987a466}
+.open-btn:hover{
+box-shadow:0 13px 40px #d987a466;
+background:linear-gradient(135deg,#ffe0e8,#e49ab4);
+}
 .hint{
 font-size:11px;
 letter-spacing:2px;
@@ -145,18 +154,16 @@ margin-top:28px;
 .pin-overlay{
 position:fixed;
 inset:0;
-z-index:50;
+z-index:1000;
 display:none;
 align-items:center;
 justify-content:center;
 padding:20px;
-background:rgba(15,7,15,.96);
+background:rgba(15,7,15,.97);
 backdrop-filter:blur(16px);
+-webkit-backdrop-filter:blur(16px);
 }
-.pin-overlay.show{
-display:flex;
-animation:fadeIn .45s ease both;
-}
+.pin-overlay.show{display:flex}
 .pin-box{
 width:100%;
 max-width:360px;
@@ -166,7 +173,6 @@ border:1px solid #e9aabd55;
 border-radius:28px;
 background:linear-gradient(145deg,#351b2c,#21121f);
 box-shadow:0 20px 80px #0008,0 0 35px #e9aabd12;
-animation:pinAppear .55s cubic-bezier(.16,1,.3,1) both;
 }
 .pin-lock{
 font-size:35px;
@@ -196,12 +202,10 @@ height:13px;
 border:1px solid #e9aabd99;
 border-radius:50%;
 background:transparent;
-transition:.2s;
 }
 .pin-dot.filled{
 background:var(--pink);
 box-shadow:0 0 13px #e9aabd99;
-transform:scale(1.12);
 }
 .pin-keypad{
 display:grid;
@@ -219,13 +223,13 @@ color:#ffeaf0;
 font-size:21px;
 font-weight:600;
 cursor:pointer;
-transition:background .18s,transform .18s,border-color .18s;
+transition:background .18s,border-color .18s;
 }
 .pin-key:hover{
 background:#e9aabd22;
 border-color:#e9aabd88;
 }
-.pin-key:active{transform:scale(.94)}
+.pin-key:active{background:#e9aabd44}
 .pin-key.special{
 font-size:14px;
 color:#d8b8c5;
@@ -247,17 +251,6 @@ padding:10px 18px;
 }
 .pin-cancel:hover{color:#fff}
 .pin-box.shake{animation:pinShake .35s ease}
-@keyframes pinAppear{
-from{opacity:0;transform:translateY(20px) scale(.96)}
-to{opacity:1;transform:translateY(0) scale(1)}
-}
-@keyframes pinShake{
-0%,100%{transform:translateX(0)}
-20%{transform:translateX(-8px)}
-40%{transform:translateX(8px)}
-60%{transform:translateX(-5px)}
-80%{transform:translateX(5px)}
-}
 
 /* LIST */
 #letter{
@@ -474,9 +467,9 @@ border-radius:40px;
 background:transparent;
 color:#f3dce5;
 cursor:pointer;
-transition:.2s;
+transition:background .2s;
 }
-.back:hover{background:#e9aabd18;transform:translateY(-2px)}
+.back:hover{background:#e9aabd18}
 footer{
 position:relative;
 z-index:2;
@@ -487,33 +480,37 @@ font-size:11px;
 letter-spacing:2px;
 }
 
-/* SERCA - TYLKO PIONOWY RUCH */
-.heart{
+/* SERCA - SPADAJĄ TYLKO PRZEZ ZMIANĘ TOP */
+#hearts{
 position:fixed;
-top:-35px;
+inset:0;
 z-index:1;
+pointer-events:none;
+overflow:hidden;
+}
+.heart{
+position:absolute;
+top:-40px;
+left:0;
+display:block;
 pointer-events:none;
 color:#e9aabd;
 opacity:0;
-will-change:transform,opacity;
-animation:heartFall linear infinite;
+will-change:top,opacity;
+animation-name:heartFall;
+animation-timing-function:linear;
+animation-iteration-count:infinite;
 }
 @keyframes heartFall{
-0%{
-transform:translateY(-5vh);
-opacity:0;
-}
+0%{top:-40px;opacity:0}
 10%{opacity:.3}
 90%{opacity:.22}
-100%{
-transform:translateY(110vh);
-opacity:0;
-}
+100%{top:110vh;opacity:0}
 }
 
 @keyframes fadeIn{
-from{opacity:0;transform:translateY(15px)}
-to{opacity:1;transform:translateY(0)}
+from{opacity:0}
+to{opacity:1}
 }
 @keyframes titleGlow{
 0%,100%{filter:drop-shadow(0 0 5px #e9aabd22)}
@@ -543,6 +540,13 @@ to{opacity:1;transform:translateY(0)}
 60%{opacity:1;transform:scale(1.2) rotate(8deg)}
 100%{opacity:1;transform:scale(1) rotate(0)}
 }
+@keyframes pinShake{
+0%,100%{transform:translateX(0)}
+20%{transform:translateX(-8px)}
+40%{transform:translateX(8px)}
+60%{transform:translateX(-5px)}
+80%{transform:translateX(5px)}
+}
 @media(max-width:680px){
 #letter{padding:55px 15px 20px}
 .heading{margin-bottom:30px}
@@ -556,10 +560,16 @@ to{opacity:1;transform:translateY(0)}
 .pin-box{padding:30px 19px}
 }
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-scroll-behavior:auto!important;
-animation-duration:.01ms!important;
-transition-duration:.01ms!important;
+.reader-card.animate,
+.reader-card.animate:after,
+.reader-card.animate .reader-number,
+.reader-card.animate .reader-heart,
+.reader-card.animate .reader-text,
+#letter.show,
+.final.show,
+h1,
+.progress-info span:first-child{
+animation:none!important;
 }
 }
 </style>
@@ -571,25 +581,24 @@ transition-duration:.01ms!important;
 <section class="cover" id="cover">
 <div class="inner">
 <div class="eyebrow">Mały list prosto z serca</div>
-<div class="envelope"></div>
+<div class="envelope" aria-hidden="true"></div>
 <h1>100 powodów,<span>dlaczego Cię kocham</span> ❤️</h1>
 <p class="subtitle">
-Dla Ciebie, O. ❤️<br>
+Dla Ciebie, Moja "O" ❤️<br>
 Niektóre uczucia trudno ubrać w słowa, ale spróbowałem.
 Przygotowałem coś, co chciałbym, żebyś przeczytała
 z uśmiechem na twarzy.
 </p>
-<button class="open-btn" onclick="showPin()">Otwórz swój list ❤️</button>
+<button class="open-btn" id="openBtn" type="button">Otwórz swój list </button>
 <p class="hint">Tylko dla Ciebie · Z miłością</p>
 </div>
 </section>
 
-<!-- EKRAN BLOKADY PIN -->
-<div class="pin-overlay" id="pinOverlay">
+<div class="pin-overlay" id="pinOverlay" aria-hidden="true">
 <div class="pin-box" id="pinBox">
 <div class="pin-lock">♙</div>
-<h2>Mała niespodzianka ❤️</h2>
-<p class="pin-description">Zanim otworzysz swój list, wpisz specjalny kod. Podpowiedź: to ważna data. ❤️</p>
+<h2>Mała niespodzianka </h2>
+<p class="pin-description">Zanim otworzysz swój list, wpisz specjalny kod. Podpowiedź: to ważna data. (Najlepszy Prezent) </p>
 <div class="pin-dots" id="pinDots">
 <span class="pin-dot"></span>
 <span class="pin-dot"></span>
@@ -597,21 +606,21 @@ z uśmiechem na twarzy.
 <span class="pin-dot"></span>
 </div>
 <div class="pin-keypad">
-<button class="pin-key" onclick="pressPin('1')">1</button>
-<button class="pin-key" onclick="pressPin('2')">2</button>
-<button class="pin-key" onclick="pressPin('3')">3</button>
-<button class="pin-key" onclick="pressPin('4')">4</button>
-<button class="pin-key" onclick="pressPin('5')">5</button>
-<button class="pin-key" onclick="pressPin('6')">6</button>
-<button class="pin-key" onclick="pressPin('7')">7</button>
-<button class="pin-key" onclick="pressPin('8')">8</button>
-<button class="pin-key" onclick="pressPin('9')">9</button>
-<button class="pin-key special" onclick="clearPin()">Wyczyść</button>
-<button class="pin-key" onclick="pressPin('0')">0</button>
-<button class="pin-key special" onclick="deletePin()">⌫</button>
+<button class="pin-key" type="button" data-pin="1">1</button>
+<button class="pin-key" type="button" data-pin="2">2</button>
+<button class="pin-key" type="button" data-pin="3">3</button>
+<button class="pin-key" type="button" data-pin="4">4</button>
+<button class="pin-key" type="button" data-pin="5">5</button>
+<button class="pin-key" type="button" data-pin="6">6</button>
+<button class="pin-key" type="button" data-pin="7">7</button>
+<button class="pin-key" type="button" data-pin="8">8</button>
+<button class="pin-key" type="button" data-pin="9">9</button>
+<button class="pin-key special" type="button" id="clearPinBtn">Wyczyść</button>
+<button class="pin-key" type="button" data-pin="0">0</button>
+<button class="pin-key special" type="button" id="deletePinBtn">⌫</button>
 </div>
-<p class="pin-error" id="pinError"></p>
-<button class="pin-cancel" onclick="hidePin()">Wróć</button>
+<p class="pin-error" id="pinError" aria-live="polite"></p>
+<button class="pin-cancel" id="cancelPinBtn" type="button">Wróć</button>
 </div>
 </div>
 
@@ -640,8 +649,8 @@ Nie musisz się spieszyć. Chciałbym, żebyś przeczytała je wszystkie. ❤️
 <p class="reader-text" id="readerText"></p>
 </div>
 <div class="reader-controls">
-<button class="reader-btn secondary" id="prevBtn" onclick="previousReason()">← Poprzedni</button>
-<button class="reader-btn" id="nextBtn" onclick="nextReason()">Następny powód ❤️</button>
+<button class="reader-btn secondary" id="prevBtn" type="button">← Poprzedni</button>
+<button class="reader-btn" id="nextBtn" type="button">Następny powód ❤️</button>
 </div>
 <div class="reader-note">KAŻDY POWÓD JEST WŁAŚNIE O TOBIE</div>
 </div>
@@ -661,12 +670,14 @@ a nie tylko przez ekran. ❤️
 <div class="signature">Z całego serca, dla Ciebie ❤️</div>
 </div>
 
-<button class="back" onclick="backToStart()">↑ Wróć na początek</button>
+<button class="back" id="backBtn" type="button">↑ Wróć na początek</button>
 </section>
 
 <footer>STWORZONE SPECJALNIE DLA O. ❤️</footer>
 
 <script>
+"use strict";
+
 const reasons = [
 "KOCHAM CIĘ, BO KAŻDEGO DNIA POTRAFISZ POPRAWIĆ MI HUMOR, NAWET JEŚLI WCZEŚNIEJ NIC NIE SZŁO PO MOJEJ MYŚLI.",
 "KOCHAM CIĘ, BO SAMO POJAWIENIE SIĘ TWOJEJ WIADOMOŚCI POTRAFI WYWOŁAĆ OGROMNY UŚMIECH NA MOJEJ TWARZY.",
@@ -770,6 +781,12 @@ const reasons = [
 "KOCHAM CIĘ, BO NIE POTRZEBUJĘ STU POWODÓW, ŻEBY CIĘ KOCHAĆ. WYSTARCZASZ MI PO PROSTU TY. ❤️"
 ];
 
+const cover=document.getElementById('cover');
+const pinOverlay=document.getElementById('pinOverlay');
+const pinBox=document.getElementById('pinBox');
+const pinError=document.getElementById('pinError');
+const pinDots=document.querySelectorAll('.pin-dot');
+const letter=document.getElementById('letter');
 const reader=document.getElementById('reader');
 const readerCard=document.getElementById('readerCard');
 const readerText=document.getElementById('readerText');
@@ -783,69 +800,77 @@ const finalSection=document.getElementById('final');
 let currentReason=0;
 let pinValue='';
 const correctPin='1011';
+let pinTimer=null;
+
+function updatePinDots(){
+pinDots.forEach((dot,index)=>{
+dot.classList.toggle('filled',index<pinValue.length);
+});
+}
 
 function showPin(){
 pinValue='';
 updatePinDots();
-document.getElementById('pinError').textContent='';
-document.getElementById('pinOverlay').classList.add('show');
+pinError.textContent='';
+pinOverlay.style.display='flex';
+pinOverlay.classList.add('show');
+pinOverlay.setAttribute('aria-hidden','false');
+document.body.style.overflow='hidden';
 }
 
 function hidePin(){
-document.getElementById('pinOverlay').classList.remove('show');
+pinOverlay.classList.remove('show');
+pinOverlay.style.display='none';
+pinOverlay.setAttribute('aria-hidden','true');
 pinValue='';
 updatePinDots();
+pinError.textContent='';
+document.body.style.overflow='';
+if(pinTimer)clearTimeout(pinTimer);
 }
 
 function pressPin(number){
+if(!/^[0-9]$/.test(number))return;
 if(pinValue.length>=4)return;
+if(pinTimer)clearTimeout(pinTimer);
 pinValue+=number;
 updatePinDots();
+pinError.textContent='';
+
 if(pinValue.length===4){
 if(pinValue===correctPin){
-document.getElementById('pinError').textContent='';
-setTimeout(()=>{
+pinError.textContent='Kod poprawny ❤️';
+pinTimer=setTimeout(()=>{
 hidePin();
 openLetter();
-},250);
+},350);
 }else{
-document.getElementById('pinError').textContent='Hmm… to nie ten kod. Spróbuj jeszcze raz ❤️';
-const box=document.getElementById('pinBox');
-box.classList.remove('shake');
-void box.offsetWidth;
-box.classList.add('shake');
-setTimeout(()=>{
+pinError.textContent='To nie ten kod. Spróbuj jeszcze raz ❤️';
+pinBox.classList.remove('shake');
+void pinBox.offsetWidth;
+pinBox.classList.add('shake');
+pinTimer=setTimeout(()=>{
 pinValue='';
 updatePinDots();
-},650);
+pinBox.classList.remove('shake');
+},700);
 }
 }
 }
 
 function deletePin(){
+if(pinTimer)clearTimeout(pinTimer);
 pinValue=pinValue.slice(0,-1);
 updatePinDots();
-document.getElementById('pinError').textContent='';
+pinError.textContent='';
 }
 
 function clearPin(){
+if(pinTimer)clearTimeout(pinTimer);
 pinValue='';
 updatePinDots();
-document.getElementById('pinError').textContent='';
+pinError.textContent='';
 }
-
-function updatePinDots(){
-document.querySelectorAll('.pin-dot').forEach((dot,index)=>{
-dot.classList.toggle('filled',index<pinValue.length);
-});
-}
-
-document.addEventListener('keydown',event=>{
-if(!document.getElementById('pinOverlay').classList.contains('show'))return;
-if(/^[0-9]$/.test(event.key))pressPin(event.key);
-if(event.key==='Backspace')deletePin();
-if(event.key==='Escape')hidePin();
-});
 
 function showReason(index){
 if(index<0||index>=reasons.length)return;
@@ -870,7 +895,7 @@ finalSection.classList.remove('show');
 function nextReason(){
 if(currentReason<reasons.length-1){
 showReason(currentReason+1);
-window.scrollTo({top:document.getElementById('reader').offsetTop-30,behavior:'smooth'});
+document.getElementById('reader').scrollIntoView({behavior:'smooth',block:'center'});
 }else{
 reader.style.display='none';
 finalSection.classList.remove('show');
@@ -883,28 +908,55 @@ finalSection.scrollIntoView({behavior:'smooth',block:'center'});
 function previousReason(){
 if(currentReason>0){
 showReason(currentReason-1);
-window.scrollTo({top:document.getElementById('reader').offsetTop-30,behavior:'smooth'});
+document.getElementById('reader').scrollIntoView({behavior:'smooth',block:'center'});
 }
 }
 
 function openLetter(){
-document.getElementById('cover').style.display='none';
-document.getElementById('letter').classList.add('show');
+cover.style.display='none';
+letter.classList.add('show');
 finalSection.classList.remove('show');
 showReason(0);
 window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function backToStart(){
-document.getElementById('letter').classList.remove('show');
-document.getElementById('cover').style.display='flex';
+letter.classList.remove('show');
+cover.style.display='flex';
 reader.style.display='block';
 finalSection.classList.remove('show');
 showReason(0);
 window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* SERDUSZKA - STAŁA POZYCJA X, RUCH WYŁĄCZNIE W DÓŁ */
+/* PRZYCISKI PIN - PODPIĘTE BEZPOŚREDNIO */
+document.getElementById('openBtn').addEventListener('click',showPin);
+document.querySelectorAll('[data-pin]').forEach(button=>{
+button.addEventListener('click',()=>{
+pressPin(button.dataset.pin);
+});
+});
+document.getElementById('clearPinBtn').addEventListener('click',clearPin);
+document.getElementById('deletePinBtn').addEventListener('click',deletePin);
+document.getElementById('cancelPinBtn').addEventListener('click',hidePin);
+prevBtn.addEventListener('click',previousReason);
+nextBtn.addEventListener('click',nextReason);
+document.getElementById('backBtn').addEventListener('click',backToStart);
+
+document.addEventListener('keydown',event=>{
+if(!pinOverlay.classList.contains('show'))return;
+if(/^[0-9]$/.test(event.key)){
+event.preventDefault();
+pressPin(event.key);
+}
+if(event.key==='Backspace'){
+event.preventDefault();
+deletePin();
+}
+if(event.key==='Escape')hidePin();
+});
+
+/* SERCA: POZYCJA X USTAWIANA RAZ, ANIMOWANE JEST WYŁĄCZNIE TOP */
 const heartsContainer=document.getElementById('hearts');
 for(let i=0;i<10;i++){
 const heart=document.createElement('span');
