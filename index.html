@@ -190,11 +190,12 @@ font-size:15px;
 cursor:pointer;
 margin-top:16px;
 box-shadow:0 8px 35px #d987a444;
-transition:box-shadow .25s,background .25s;
+transition:box-shadow .25s,background .25s,transform .25s;
 }
 .open-btn:hover{
 box-shadow:0 13px 40px #d987a466;
 background:linear-gradient(135deg,#ffe0e8,#e49ab4);
+transform:translateY(-2px);
 }
 .hint{
 font-size:11px;
@@ -527,7 +528,7 @@ font-size:11px;
 letter-spacing:2px;
 }
 
-/* SERDUSZKA - OPADAJĄ PIONOWO */
+/* SERDUSZKA - ANIMACJA NA KOMPUTERZE I TELEFONIE */
 #hearts{
 position:fixed;
 inset:0;
@@ -617,29 +618,6 @@ pointer-events:none;
 .final{padding:43px 18px;margin-top:35px}
 .pin-box{padding:30px 19px}
 .cover .decoration{opacity:.55}
-}
-@media(prefers-reduced-motion:reduce){
-.reader-card,
-.reader-card:after,
-.reader-card .reader-number,
-.reader-card .reader-heart,
-.reader-card .reader-text,
-#letter.show,
-.final.show,
-h1,
-.progress-info span:first-child{
-animation:none!important;
-transition:none!important;
-}
-.sparkle{
-animation:none!important;
-opacity:.55!important;
-}
-.heart{
-animation:none!important;
-opacity:.55!important;
-top:var(--static-top,50vh)!important;
-}
 }
 </style>
 </head>
@@ -842,7 +820,7 @@ const reasons = [
 "KOCHAM CIĘ, BO NIE JESTEŚ DLA MNIE CHWILOWĄ EMOCJĄ. JESTEŚ KIMŚ, Z KIM CHCIAŁBYM BUDOWAĆ COŚ PRAWDZIWEGO.",
 "KOCHAM CIĘ, BO CHCIAŁBYM, ŻEBY NASZE PIERWSZE SPOTKANIE BYŁO DOPIERO POCZĄTKIEM WIELU PIĘKNYCH CHWIL.",
 "KOCHAM CIĘ, BO GDY MYŚLĘ O TYM, CO MOŻE NAS JESZCZE CZEKAĆ, NAJPIĘKNIEJSZE JEST DLA MNIE TO, ŻE MOŻEMY PRZEŻYWAĆ TO RAZEM.",
-"KOCHAM CIĘ, BO UWIELBIAM TWÓJ GŁOS I TO, JAK PIĘKNIE ŚPIEWASZ. KOCHAM TO, ŻE WKŁADASZ W TO CAŁE SERCE I TAK BARDZO PRZEJMUJESZ SIĘ TYM, JAK CI WYSZŁO, NAWET GDY DLA MNIE JUŻ SAMO SŁUCHANIE CIEBIE JEST CZYMŚ WYJĄTKOWYM. CHCIAŁBYM, ŻEBYŚ ZAWSZE WIDZIAŁA W SOBIE TO PIĘKNO, KTÓRE JA SŁYSZĘ W KAŻDEJ TWOJEJ NUCIE."
+"KOCHAM CIĘ, BO UWIELBIAM TWÓJ GŁOS I TO, JAK PIĘKNIE ŚPIEWASZ. KOCHAM TO, ŻE WKŁADASZ W TO CAŁE SERCE I TAK BARDZO PRZEJMUJESZ SIĘ TYM, JAK CI WYSZŁO, NAWET GDY DLA MNIE JUŻ SAMO SŁUCHANIE CIEBIE JEST CZYMŚ WYJĄTKOWYM. CHCIAŁBYM, ŻEBYŚ ZAWSZE WIDZIAŁA W SOBIE TO PIĘKNO, KTÓRE JA SŁYSZĘ W KAŻDEJ TWOJEJ NUCIE.",
 "KOCHAM CIĘ, BO GDY MYŚLĘ O PRZYSZŁOŚCI, TO WŁAŚNIE CIEBIE CHCIAŁBYM MIEĆ U SWOJEGO BOKU, PRZEŻYWAĆ Z TOBĄ KAŻDĄ PIĘKNĄ CHWILĘ I TWORZYĆ WSPOMNIENIA, KTÓRE NA ZAWSZE POZOSTANĄ W NASZYCH SERCACH.",
 "KOCHAM CIĘ, BO NIE POTRZEBUJĘ STU POWODÓW, ŻEBY CIĘ KOCHAĆ. WYSTARCZASZ MI PO PROSTU TY. ❤️"
 ];
@@ -873,7 +851,6 @@ let changeTimer=null;
 /* MUZYKA - START PO POPRAWNYM PINIE */
 const youtubeVideoId='GxldQ9eX2wo';
 let youtubePlayer=null;
-let youtubeReady=false;
 let musicStarted=false;
 
 function startMusic(){
@@ -895,7 +872,7 @@ createYoutubePlayer();
 }
 
 function createYoutubePlayer(){
-if(youtubePlayer)return;
+if(youtubePlayer||!window.YT||!window.YT.Player)return;
 
 youtubePlayer=new YT.Player('youtubePlayer',{
 height:'1',
@@ -912,7 +889,6 @@ rel:0
 },
 events:{
 onReady:function(event){
-youtubeReady=true;
 event.target.setVolume(50);
 event.target.unMute();
 event.target.playVideo();
