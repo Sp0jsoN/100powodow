@@ -4,64 +4,438 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>100 powodów, dlaczego Cię kocham ❤️</title>
+<meta name="theme-color" content="#170d18">
+<title>Dla Ciebie, O. ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{
+--bg:#170d18;
+--wine:#351629;
+--pink:#e9aabd;
+--light:#ffeaf0;
+--gold:#e8c995;
+--muted:#c9aebc;
+--line:rgba(255,230,240,.13);
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#54263f,#261321 55%,#120b15);color:#fff4ed;font-family:'DM Sans',sans-serif;min-height:100vh}
-.cover{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
-.inner{max-width:700px}
-.eyebrow{color:#e7a9bd;letter-spacing:4px;text-transform:uppercase;font-size:12px}
-h1{font:600 clamp(40px,8vw,76px) 'Playfair Display',serif;line-height:1.1}
-h1 span{color:#e7a9bd}
-.subtitle{color:#d9bdc8;line-height:1.8}
-button{border:0;border-radius:40px;padding:16px 28px;background:linear-gradient(135deg,#f1c0cf,#d985a4);color:#321526;font-weight:bold;font-size:16px;cursor:pointer;margin-top:20px}
-#letter{display:none;max-width:900px;margin:auto;padding:65px 18px}
-#letter.show{display:block}
-.heading{text-align:center;margin-bottom:35px}
-.heading h2{font:600 clamp(32px,6vw,52px) 'Playfair Display',serif}
-.heading p{color:#d9bdc8;line-height:1.7}
-.reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.reason{display:flex;gap:13px;padding:18px;border:1px solid #ffffff20;border-radius:17px;background:#ffffff0b}
-.number{flex-shrink:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e7a9bd25;color:#f0b8ca;font-weight:bold}
-.reason p{margin:3px 0;line-height:1.65;font-size:14px}
-.final{text-align:center;margin:45px auto;padding:30px 20px;border:1px solid #e7a9bd55;border-radius:20px;background:#e7a9bd0c}
-.final h3{font:600 32px 'Playfair Display',serif}
-.final p{color:#d9bdc8;line-height:1.8}
-.back{display:block;margin:30px auto;background:transparent;border:1px solid #e7a9bd77;color:white}
-footer{text-align:center;padding:25px;color:#b996a6;font-size:12px}
-.heart{position:fixed;bottom:-30px;color:#e7a9bd;pointer-events:none;animation:float 15s linear infinite;opacity:.35}
-@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
-@media(max-width:650px){.reasons{grid-template-columns:1fr}}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+min-height:100vh;
+background:
+radial-gradient(ellipse at 50% -10%,#673047 0%,transparent 48%),
+radial-gradient(ellipse at 0% 55%,#32182c 0%,transparent 45%),
+radial-gradient(ellipse at 100% 80%,#3b1b31 0%,transparent 45%),
+var(--bg);
+color:var(--light);
+font-family:'DM Sans',sans-serif;
+overflow-x:hidden;
+}
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+opacity:.16;
+background-image:radial-gradient(#fff 1px,transparent 1px);
+background-size:45px 45px;
+mask-image:linear-gradient(to bottom,black,transparent 85%);
+z-index:0;
+}
+button{font:inherit}
+.cover{
+position:relative;
+z-index:2;
+min-height:100svh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:30px 20px;
+overflow:hidden;
+}
+.cover:before,.cover:after{
+content:"";
+position:absolute;
+width:330px;
+height:330px;
+border:1px solid rgba(233,170,189,.13);
+border-radius:50%;
+pointer-events:none;
+}
+.cover:before{width:440px;height:440px}
+.cover:after{width:550px;height:550px}
+.inner{position:relative;z-index:2;max-width:720px}
+.eyebrow{
+color:var(--gold);
+letter-spacing:5px;
+text-transform:uppercase;
+font-size:10px;
+font-weight:700;
+}
+.small-heart{
+font-size:35px;
+display:inline-block;
+margin:0 0 22px;
+color:var(--pink);
+text-shadow:0 0 30px #e9aabd99;
+animation:heartbeat 2s infinite;
+}
+h1{
+font:600 clamp(43px,8vw,82px)/1.08 'Playfair Display',serif;
+margin:22px 0;
+letter-spacing:-1.5px;
+}
+h1 span{
+display:block;
+color:var(--pink);
+font-style:italic;
+}
+.subtitle{
+color:#dfc7d1;
+line-height:1.9;
+font-size:15px;
+max-width:540px;
+margin:20px auto;
+}
+.envelope{
+width:94px;
+height:70px;
+margin:30px auto 24px;
+position:relative;
+background:linear-gradient(145deg,#e9aabd,#bd718f);
+border-radius:7px;
+box-shadow:0 15px 50px #e9aabd35;
+animation:floatEnvelope 3s ease-in-out infinite;
+}
+.envelope:before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,transparent 49%,#f7d6df 50%,transparent 51%);
+}
+.envelope:after{
+content:"♥";
+position:absolute;
+top:18px;
+left:0;
+right:0;
+font-size:25px;
+color:#6b2947;
+}
+.open-btn{
+border:1px solid #f7d8e2;
+border-radius:50px;
+padding:17px 34px;
+background:linear-gradient(135deg,#f5cbd7,#d987a4);
+color:#37182a;
+font-weight:700;
+font-size:15px;
+cursor:pointer;
+margin-top:16px;
+box-shadow:0 8px 35px #d987a444;
+transition:.25s;
+}
+.open-btn:hover{transform:translateY(-4px);box-shadow:0 13px 40px #d987a466}
+.hint{
+font-size:11px;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#b995a5;
+margin-top:28px;
+}
+#letter{
+display:none;
+position:relative;
+z-index:2;
+max-width:1000px;
+margin:auto;
+padding:75px 22px 30px;
+}
+#letter.show{display:block;animation:fadeIn .9s ease}
+.heading{text-align:center;margin:0 auto 45px}
+.heading .eyebrow{margin-bottom:18px}
+.heading h2{
+font:600 clamp(34px,6vw,58px)/1.15 'Playfair Display',serif;
+margin:15px 0;
+}
+.heading h2 span{color:var(--pink);font-style:italic}
+.heading p{
+max-width:570px;
+margin:15px auto;
+color:var(--muted);
+line-height:1.9;
+font-size:14px;
+}
+.progress-wrap{
+position:sticky;
+top:0;
+z-index:10;
+padding:13px 0;
+margin:0 0 25px;
+background:linear-gradient(180deg,#170d18f5,#170d18d9);
+backdrop-filter:blur(12px);
+}
+.progress-info{
+display:flex;
+justify-content:space-between;
+gap:12px;
+color:#d8b8c5;
+font-size:11px;
+letter-spacing:1px;
+margin-bottom:9px;
+}
+.progress-track{
+height:4px;
+background:#ffffff18;
+border-radius:20px;
+overflow:hidden;
+}
+.progress-bar{
+height:100%;
+width:0%;
+border-radius:20px;
+background:linear-gradient(90deg,#bd718f,var(--pink),var(--gold));
+transition:width .3s;
+}
+.reasons{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:14px;
+}
+.reason{
+position:relative;
+display:flex;
+align-items:flex-start;
+gap:14px;
+padding:20px 18px;
+min-height:105px;
+border:1px solid var(--line);
+border-radius:17px;
+background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+box-shadow:0 8px 25px #00000012;
+transition:transform .25s,border-color .25s,background .25s;
+opacity:0;
+transform:translateY(18px);
+}
+.reason.visible{
+opacity:1;
+transform:translateY(0);
+transition:opacity .55s ease,transform .55s ease,border-color .25s,background .25s;
+}
+.reason:hover{
+transform:translateY(-4px);
+border-color:#e9aabd77;
+background:linear-gradient(145deg,#e9aabd15,#ffffff08);
+}
+.number{
+flex-shrink:0;
+width:36px;
+height:36px;
+border:1px solid #e9aabd55;
+border-radius:50%;
+display:grid;
+place-items:center;
+color:var(--pink);
+font-size:11px;
+font-weight:700;
+background:#e9aabd12;
+}
+.reason p{
+margin:4px 0 0;
+line-height:1.75;
+font-size:13px;
+color:#f3e4ea;
+}
+.reason.read .number{
+background:linear-gradient(135deg,#e9aabd,#d987a4);
+color:#351629;
+}
+.final{
+position:relative;
+overflow:hidden;
+text-align:center;
+margin:65px auto 35px;
+padding:55px 25px;
+border:1px solid #e9aabd55;
+border-radius:24px;
+background:
+radial-gradient(ellipse at 50% 0%,#e9aabd20,transparent 70%),
+linear-gradient(145deg,#ffffff0b,#ffffff03);
+box-shadow:0 20px 70px #00000025;
+}
+.final:before,.final:after{
+content:"✦";
+position:absolute;
+color:#e8c99577;
+font-size:25px;
+}
+.final:before{top:22px;left:25px}
+.final:after{bottom:22px;right:25px}
+.final-heart{
+font-size:42px;
+color:var(--pink);
+text-shadow:0 0 35px #e9aabd88;
+}
+.final h3{
+font:600 clamp(32px,5vw,46px) 'Playfair Display',serif;
+margin:18px 0;
+}
+.final p{
+max-width:650px;
+margin:15px auto;
+color:#ddc5cf;
+line-height:1.9;
+font-size:14px;
+}
+.final strong{color:#ffe3eb}
+.signature{
+font:italic 24px 'Playfair Display',serif;
+color:var(--pink);
+margin-top:30px;
+}
+.back{
+display:block;
+margin:35px auto 20px;
+padding:13px 23px;
+border:1px solid #e9aabd66;
+border-radius:40px;
+background:transparent;
+color:#f3dce5;
+cursor:pointer;
+transition:.2s;
+}
+.back:hover{background:#e9aabd18;transform:translateY(-2px)}
+footer{
+position:relative;
+z-index:2;
+text-align:center;
+padding:35px 15px;
+color:#a98b9a;
+font-size:11px;
+letter-spacing:2px;
+}
+.heart{
+position:fixed;
+bottom:-40px;
+z-index:1;
+color:#e9aabd;
+pointer-events:none;
+animation:floatHeart linear infinite;
+opacity:0;
+}
+.sparkle{
+position:fixed;
+z-index:1;
+width:3px;
+height:3px;
+border-radius:50%;
+background:#ffe5bd;
+box-shadow:0 0 10px #ffe5bd;
+pointer-events:none;
+animation:twinkle 3s ease-in-out infinite;
+}
+@keyframes heartbeat{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.13)}
+}
+@keyframes floatEnvelope{
+0%,100%{transform:translateY(0) rotate(-2deg)}
+50%{transform:translateY(-10px) rotate(2deg)}
+}
+@keyframes floatHeart{
+0%{transform:translateY(0) rotate(0deg);opacity:0}
+10%{opacity:.35}
+90%{opacity:.25}
+100%{transform:translateY(-115vh) rotate(35deg);opacity:0}
+}
+@keyframes twinkle{
+0%,100%{opacity:.15;transform:scale(.7)}
+50%{opacity:.8;transform:scale(1.5)}
+}
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:680px){
+#letter{padding:55px 15px 20px}
+.reasons{grid-template-columns:1fr;gap:10px}
+.reason{padding:17px 15px;min-height:auto}
+.reason p{font-size:13px}
+.heading{margin-bottom:30px}
+.final{padding:43px 18px;margin-top:45px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
+
 <div id="hearts"></div>
+<div id="sparkles"></div>
+
 <section class="cover" id="cover">
 <div class="inner">
 <div class="eyebrow">Mały list prosto z serca</div>
-<h1>100 powodów,<br><span>dlaczego Cię kocham</span> ❤️</h1>
-<p class="subtitle">Dla Ciebie, O. Niektóre rzeczy trudno ubrać w słowa, ale spróbowałem. Każdy z tych powodów jest właśnie o Tobie. ❤️</p>
-<button onclick="openLetter()">Otwórz dla mnie ❤️</button>
-<p class="subtitle">Przygotowane specjalnie dla Ciebie</p>
+<div class="envelope"></div>
+<h1>100 powodów,<span>dlaczego Cię kocham</span> ❤️</h1>
+<p class="subtitle">
+Dla Ciebie, O. ❤️<br>
+Niektóre uczucia trudno ubrać w słowa, ale spróbowałem.
+Przygotowałem coś, co chciałbym, żebyś przeczytała
+z uśmiechem na twarzy.
+</p>
+<button class="open-btn" onclick="openLetter()">Otwórz swój list ❤️</button>
+<p class="hint">Tylko dla Ciebie · Z miłością</p>
 </div>
 </section>
+
 <section id="letter">
 <div class="heading">
-<div class="eyebrow">Tysiąc myśli, jedno uczucie</div>
-<h2>100 powodów, dla których jesteś wyjątkowa</h2>
-<p>Przeczytaj je spokojnie. Każdy numer to mały kawałek tego, co chciałem Ci powiedzieć. ❤️</p>
+<div class="eyebrow">Sto powodów, jedno wyjątkowe uczucie</div>
+<h2>To wszystko jest <span>o Tobie.</span></h2>
+<p>
+Każdy z tych powodów ma swoje znaczenie.
+Nie musisz się spieszyć. Chciałbym, żebyś przeczytała je wszystkie. ❤️
+</p>
 </div>
+
+<div class="progress-wrap">
+<div class="progress-info">
+<span>TWÓJ LIST ❤️</span>
+<span id="counter">Przeczytane: 0 / 100</span>
+</div>
+<div class="progress-track"><div class="progress-bar" id="progress"></div></div>
+</div>
+
 <div class="reasons" id="reasons"></div>
+
 <div class="final">
-<div style="font-size:35px">❤️</div>
+<div class="final-heart">♥</div>
 <h3>A tak naprawdę…</h3>
-<p>Nie potrzebuję stu powodów, żeby Cię kochać. Wystarczasz mi po prostu Ty.</p>
-<p><strong>Z niecierpliwością czekam na dzień, w którym przeczytasz to już nie tylko na ekranie, ale usłyszysz ode mnie te słowa na żywo. ❤️</strong></p>
+<p>
+Nie potrzebuję stu powodów, żeby Cię kochać.
+Wystarczasz mi po prostu Ty.
+</p>
+<p>
+<strong>
+Jeszcze nie mieliśmy okazji spojrzeć sobie w oczy na żywo,
+ale nie mogę się doczekać dnia, w którym w końcu się spotkamy.
+Chciałbym wtedy móc powiedzieć Ci to wszystko osobiście,
+a nie tylko przez ekran. ❤️
+</strong>
+</p>
+<div class="signature">Z całego serca, dla Ciebie ❤️</div>
 </div>
-<button class="back" onclick="backToStart()">Wróć na początek ↑</button>
+
+<button class="back" onclick="backToStart()">↑ Wróć na początek</button>
 </section>
-<footer>Stworzone z miłością ❤️</footer>
+
+<footer>STWORZONE SPECJALNIE DLA O. ❤️</footer>
+
 <script>
 const reasons = [
 "KOCHAM CIĘ, BO KAŻDEGO DNIA POTRAFISZ POPRAWIĆ MI HUMOR, NAWET JEŚLI WCZEŚNIEJ NIC NIE SZŁO PO MOJEJ MYŚLI.",
@@ -165,36 +539,74 @@ const reasons = [
 "KOCHAM CIĘ, BO GDY MYŚLĘ O PRZYSZŁOŚCI, TO WŁAŚNIE CIEBIE CHCIAŁBYM MIEĆ U SWOJEGO BOKU, PRZEŻYWAĆ Z TOBĄ KAŻDĄ PIĘKNĄ CHWILĘ I TWORZYĆ WSPOMNIENIA, KTÓRE NA ZAWSZE POZOSTANĄ W NASZYCH SERCACH.",
 "KOCHAM CIĘ, BO NIE POTRZEBUJĘ STU POWODÓW, ŻEBY CIĘ KOCHAĆ. WYSTARCZASZ MI PO PROSTU TY. ❤️"
 ];
+
 const list=document.getElementById('reasons');
+const counter=document.getElementById('counter');
+const progress=document.getElementById('progress');
+let readCount=0;
+
 reasons.forEach((reason,index)=>{
 const card=document.createElement('article');
 card.className='reason';
-const n=document.createElement('span');
-n.className='number';
-n.textContent=String(index+1).padStart(2,'0');
-const p=document.createElement('p');
-p.textContent=reason;
-card.append(n,p);
+
+const number=document.createElement('span');
+number.className='number';
+number.textContent=String(index+1).padStart(2,'0');
+
+const text=document.createElement('p');
+text.textContent=reason;
+
+card.append(number,text);
 list.appendChild(card);
 });
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+if(!entry.target.classList.contains('read')){
+entry.target.classList.add('read');
+readCount++;
+counter.textContent=`Przeczytane: ${readCount} / 100`;
+progress.style.width=(readCount/reasons.length*100)+'%';
+}
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.35});
+
+document.querySelectorAll('.reason').forEach(card=>observer.observe(card));
+
 function openLetter(){
 document.getElementById('cover').style.display='none';
 document.getElementById('letter').classList.add('show');
-window.scrollTo(0,0);
+window.scrollTo({top:0,behavior:'smooth'});
 }
+
 function backToStart(){
 document.getElementById('letter').classList.remove('show');
 document.getElementById('cover').style.display='flex';
-window.scrollTo(0,0);
+window.scrollTo({top:0,behavior:'smooth'});
 }
-for(let i=0;i<15;i++){
-const h=document.createElement('span');
-h.className='heart';
-h.textContent='♥';
-h.style.left=Math.random()*100+'%';
-h.style.animationDuration=12+Math.random()*12+'s';
-h.style.animationDelay=-Math.random()*20+'s';
-document.getElementById('hearts').appendChild(h);
+
+for(let i=0;i<18;i++){
+const heart=document.createElement('span');
+heart.className='heart';
+heart.textContent='♥';
+heart.style.left=Math.random()*100+'%';
+heart.style.fontSize=(10+Math.random()*17)+'px';
+heart.style.animationDuration=(13+Math.random()*15)+'s';
+heart.style.animationDelay=(-Math.random()*25)+'s';
+document.getElementById('hearts').appendChild(heart);
+}
+
+for(let i=0;i<35;i++){
+const sparkle=document.createElement('span');
+sparkle.className='sparkle';
+sparkle.style.left=Math.random()*100+'%';
+sparkle.style.top=Math.random()*100+'%';
+sparkle.style.animationDelay=(Math.random()*4)+'s';
+document.getElementById('sparkles').appendChild(sparkle);
 }
 </script>
 </body>
